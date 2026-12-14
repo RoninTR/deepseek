@@ -1,0 +1,106 @@
+name: Game Hunter - Veri Güncelle ve Deploy
+
+on:
+  schedule:
+    # Her 6 saatte bir çalış (UTC)
+    - cron: '0 */6 * * *'
+  workflow_dispatch:  # Manuel tetikleme
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  # ============================================
+  # JOB 1: Ücretsiz oyunları ve indirimleri çek
+  # ============================================
+  fetch-data:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repoyu çek
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Bağımlılıkları kur
+        run: npm install
+
+      - name: Verileri çek ve JSON'a yaz
+        run: node scripts/fetch-data.js
+
+      - name: Değişiklikleri commit et
+        run: |
+          git config user.name "Game Hunter Bot"
+          git config user.email "bot@game-hunter.local"
+          git add public/data/*.json
+          git diff --staged --quiet || git commit -m "chore: veri güncelleme $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          git push
+
+  # ============================================
+  # JOB 2: Otomatik talep etme (Epic)
+  # ============================================
+  auto-claim:
+    runs-on: ubuntu-latest
+    needs: fetch-data
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    steps:
+      - name: Repoyu çek
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: navig-games kur
+        run: pip install navig-games
+
+      - name: Epic oturumunu geri yükle
+        run: |
+          mkdir -p ~/.config/navig-games
+          echo '${{ secrets.EPIC_SESSION_JSON }}' > ~/.config/navig-games/epic-session.json
+
+      - name: Ücretsiz oyunları talep et
+        run: |
+          navig-games claim --platform epic --yes || echo "Talep sırasında hata oluştu, devam ediliyor"
+        continue-on-error: true
+
+  # ============================================
+  # JOB 3: Frontend'i build et ve GitHub Pages'e deploy et
+  # ============================================
+  deploy:
+    runs-on: ubuntu-latest
+    needs: fetch-data
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Repoyu çek
+        uses: actions/checkout@v4
+
+      - name: Node.js kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Bağımlılıkları kur
+        run: npm install
+
+      - name: Frontend'i build et
+        run: npm run build
+
+      - name: GitHub Pages'e yükle
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+      - name: Deploy et
+        id: deployment
+        uses: actions/deploy-pages@v4
