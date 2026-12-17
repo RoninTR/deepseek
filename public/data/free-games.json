@@ -1,14 +1,14 @@
 {
   "games": [
     {
-      "title": "Skull and Bones Deluxe Edition",
-      "description": "Skull and Bones Deluxe Edition",
+      "title": "My Time at Sandrock",
+      "description": "My Time at Sandrock",
       "image": "",
-      "storeUrl": "https://store.epicgames.com/tr/p/skull-and-bones--deluxe-edition",
-      "startDate": "2026-12-10T16:00:00.000Z",
-      "endDate": "2026-12-17T16:00:00.000Z",
+      "storeUrl": "https://store.epicgames.com/tr/p/my-time-at-sandrock",
+      "startDate": "2026-12-17T16:00:00.000Z",
+      "endDate": "2026-12-18T16:00:00.000Z",
       "platform": "Epic Games"
     }
   ],
-  "updatedAt": "2026-12-17T12:14:08.113Z"
+  "updatedAt": "2026-12-17T21:43:02.400Z"
 }
