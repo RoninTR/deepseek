@@ -1,14 +1,14 @@
 {
   "games": [
     {
-      "title": "My Time at Sandrock",
-      "description": "My Time at Sandrock",
+      "title": "PlateUp!",
+      "description": "PlateUp!",
       "image": "",
-      "storeUrl": "https://store.epicgames.com/tr/p/my-time-at-sandrock",
-      "startDate": "2026-12-17T16:00:00.000Z",
-      "endDate": "2026-12-18T16:00:00.000Z",
+      "storeUrl": "https://store.epicgames.com/tr/p/plateup-a99631",
+      "startDate": "2026-12-18T16:00:00.000Z",
+      "endDate": "2026-12-19T16:00:00.000Z",
       "platform": "Epic Games"
     }
   ],
-  "updatedAt": "2026-12-18T11:52:31.640Z"
+  "updatedAt": "2026-12-18T17:15:31.007Z"
 }
