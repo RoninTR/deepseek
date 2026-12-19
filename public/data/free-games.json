@@ -1,14 +1,14 @@
 {
   "games": [
     {
-      "title": "PlateUp!",
-      "description": "PlateUp!",
+      "title": "1000xRESIST",
+      "description": "1000xRESIST",
       "image": "",
-      "storeUrl": "https://store.epicgames.com/tr/p/plateup-a99631",
-      "startDate": "2026-12-18T16:00:00.000Z",
-      "endDate": "2026-12-19T16:00:00.000Z",
+      "storeUrl": "https://store.epicgames.com/tr/p/1000xresist-fd0537",
+      "startDate": "2026-12-19T16:00:00.000Z",
+      "endDate": "2026-12-20T16:00:00.000Z",
       "platform": "Epic Games"
     }
   ],
-  "updatedAt": "2026-12-19T11:22:03.969Z"
+  "updatedAt": "2026-12-19T16:24:28.473Z"
 }
